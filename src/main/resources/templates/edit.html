@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Todo</title>
+</head>
+<body>
+
+<h2>✏️ Edit Todo</h2>
+
+<form action="/update" method="post">
+
+    <!-- IMPORTANT: hidden id -->
+    <input type="hidden" name="id" th:value="${todo.id}"/>
+
+    <label>Task Name:</label><br>
+    <input type="text" name="title" th:value="${todo.title}" required><br><br>
+
+    <label>Description:</label><br>
+    <input type="text" name="description" th:value="${todo.description}" required><br><br>
+
+    <label>Status:</label><br>
+
+    <input type="radio" name="completed" value="true"
+           th:checked="${todo.completed}"> Completed <br>
+
+    <input type="radio" name="completed" value="false"
+           th:checked="${!todo.completed}"> Not Completed <br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<a href="/">⬅ Back</a>
+
+</body>
+</html>

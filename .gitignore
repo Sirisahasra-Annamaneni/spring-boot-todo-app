@@ -33,3 +33,11 @@ build/
 .vscode/
 
 data/
+
+/target/
+.idea/
+*.iml
+.vscode/
+.h2.db
+*.log
+

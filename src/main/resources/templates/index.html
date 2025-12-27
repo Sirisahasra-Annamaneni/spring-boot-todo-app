@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Todo App</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .done { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body>
+
+<h2>Todo App</h2>
+
+<form action="/add" method="post">
+    <input type="text" name="title" placeholder="Task Name" required>
+    <input type="text" name="description" placeholder="Description" required>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<ul>
+    <li th:each="todo : ${todos}">
+        <span th:text="${todo.title}"
+              th:classappend="${todo.completed} ? 'done' : ''"></span>
+        -
+        <span th:text="${todo.description}"></span>
+
+        <a th:href="@{/complete/{id}(id=${todo.id})}">mark complete</a>
+        <a th:href="@{/edit/{id}(id=${todo.id})}">edit</a>
+        <a th:href="@{/delete/{id}(id=${todo.id})}">delete</a>
+    </li>
+</ul>
+
+</body>
+</html>
